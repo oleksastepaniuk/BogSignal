@@ -15,8 +15,8 @@ try {
   assert.match(await page.locator('#sensor-finding').textContent(),/\+7\.8/);
   await page.locator('#full-results summary').click();
   await page.locator('#results').waitFor();
-  assert.equal(await page.locator('main section').count(),5);
-  assert.equal(await page.locator('.nav a').count(),5);
+  assert.equal(await page.locator('main section').count(),7);
+  assert.equal(await page.locator('.nav a').count(),6);
 
   for(const card of data.sensor_cards) {
    assert.ok(!data.examples.some(e=>e.id===card.patch_id));
