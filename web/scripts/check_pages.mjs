@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile,stat} from 'node:fs/promises';
 import path from 'node:path';
 const root=path.resolve('dist');
-const base=process.env.PAGES_BASE_PATH || '/BogSignal/';
+const base=process.env.PAGES_BASE_PATH || '/';
 assert.ok(base.startsWith('/')&&base.endsWith('/'));
 const html=await readFile(path.join(root,'index.html'),'utf8');
 assert.ok(!html.includes('%BASE_URL%'));
@@ -22,4 +22,4 @@ for(const row of seasonal.examples)for(const file of Object.values(row.files))as
 const report=await readFile(path.join(root,'experiment/final_experiment_report.html'),'utf8');
 assert.ok(report.includes('href="../"'),'Report must return to the repository site root');
 assert.ok((await stat(path.join(root,'ATTRIBUTIONS.md'))).isFile());
-console.log('PASS repository-base URLs, saved images, report return link and attribution artifact');
+console.log('PASS deployment-base URLs, saved images, report return link and attribution artifact');
